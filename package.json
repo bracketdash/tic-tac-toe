@@ -1,0 +1,12 @@
+{
+  "name": "tic-tac-toe",
+  "private": true,
+  "description": "Play Tic-Tac-Toe on 3 × 3 or 4 × 4, or the version where making a line loses, and see the best move and how every square turns out: MinnieMax looks ahead to find them, or plays either side.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playset": "^1.1.0",
+    "minnie-max": "^7.0.1"
+  }
+}
