@@ -24,7 +24,7 @@
 
   const Grid = typeof Playset !== "undefined" ? Playset.grid : require("playset/utils").grid;
 
-  /** Every row, column and both diagonals, as lists of square numbers (logic/grid.js). */
+  /** Every row, column and both diagonals, as lists of square numbers. */
   const LINES = {};
   for (const n of SIZES) LINES[n] = Grid.lines(n, n);
 
