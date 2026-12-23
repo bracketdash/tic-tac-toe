@@ -9,6 +9,7 @@ const statusEl = document.getElementById("status");
 const hintEl = document.getElementById("hint");
 const sizesEl = document.getElementById("sizes");
 const misereEl = document.getElementById("misere");
+const undoEl = document.getElementById("undo");
 const turnEl = document.getElementById("switch-turn");
 const editEl = document.getElementById("edit");
 const clearEl = document.getElementById("clear");
@@ -83,6 +84,8 @@ function render(minnie) {
   const byMove = new Map(live ? scores.map((s) => [s.move, s]) : []);
   const best = live ? scores[0].move : null;
 
+  const last = minnie.editing ? null : T.lastMove(minnie.history);
+
   cells.forEach((el, i) => {
     const cell = state.b[i];
     const playable = !minnie.editing && !over && !aiTurn && cell === ".";
@@ -90,6 +93,7 @@ function render(minnie) {
     el.classList.toggle("playable", playable);
     el.classList.toggle("editable", !!minnie.editing);
     el.classList.toggle("suggested", i === best);
+    el.classList.toggle("last", i === last);
     el.classList.toggle("won", winCells.has(i));
     el.disabled = !playable && !minnie.editing;
     const entry = byMove.get(i);
@@ -102,6 +106,7 @@ function render(minnie) {
     let label = `Row ${r}, column ${c}: ${what}`;
     if (minnie.editing) label += ", tap to change";
     else if (i === best) label += ", best move";
+    else if (i === last) label += ", last move";
     if (showOutcome) label += ", " + OUTCOME_LABEL[v.kind].toLowerCase();
     el.setAttribute("aria-label", label);
   });
@@ -130,6 +135,7 @@ function render(minnie) {
   sizesEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(Number(b.dataset.size) === state.size)));
   misereEl.checked = state.misere;
   misereEl.closest("label").firstChild.textContent = `Making ${COUNT[state.size]} in a row loses `;
+  undoEl.disabled = !minnie.canUndo();
   turnEl.textContent = NAMES[T.symbolOf(T.other(player))] + "'s turn instead";
   editEl.textContent = minnie.editing ? "Done" : "Edit board";
   editEl.disabled = aiTurn;
@@ -223,6 +229,7 @@ new MinnieMax({
       if (b) setVariant(minnie, Number(b.dataset.size), current(minnie).state.misere);
     });
     misereEl.addEventListener("change", () => setVariant(minnie, current(minnie).state.size, misereEl.checked));
+    undoEl.addEventListener("click", () => minnie.undo());
     turnEl.addEventListener("click", () => minnie.switchTurn());
     editEl.addEventListener("click", () => (minnie.editing ? stopEditing(minnie) : minnie.startEditing()));
     clearEl.addEventListener("click", () => {

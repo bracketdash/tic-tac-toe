@@ -133,9 +133,21 @@
     return exact && score === 0 ? "draw" : "even";
   }
 
+  /**
+   * The move that led to the last step of a game, to mark it on the board. null when there isn't one
+   * to show: a new game, or a board that was edited.
+   */
+  function lastMove(history) {
+    const [before, now] = history.length > 1 ? history.slice(-2) : [];
+    if (!before) return null;
+    const state = normalize(before.state);
+    const move = getMoves(state, before.player).find((m) => getNextState(state, before.player, m).state.b === now.state.b);
+    return move === undefined ? null : move;
+  }
+
   const api = {
     SIZES, WIN, LINES, initialState, linesOf, winnerAfter, isFull, isOver, empties, getMoves, getNextState,
-    playerToMove, stateFor, normalize, openLines, getStateScore, outcome, symbolOf, other,
+    playerToMove, stateFor, normalize, openLines, getStateScore, outcome, symbolOf, other, lastMove,
   };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.TicTacToe = api;
