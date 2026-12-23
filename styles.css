@@ -147,14 +147,6 @@
 /* The suggestion keeps its own look on top. */
 .cell.suggested[data-outcome] { background: var(--ps-accent-soft); }
 
-/* ---------- help ---------- */
-
-.hint {
-  margin: var(--ps-space-4) 6px 0;
-  min-height: 2.8em;
-  text-align: center;
-}
-
 /* ---------- size, rules and tools ---------- */
 
 .sizes {
@@ -167,14 +159,6 @@
 
 .ps-options {
   margin-top: var(--ps-space-3);
-}
-
-.tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ps-space-2);
-  justify-content: center;
-  margin-top: var(--ps-space-4);
 }
 
 /* Larger screens: the controls sit beside the board, so they start at the top of their pane. */
