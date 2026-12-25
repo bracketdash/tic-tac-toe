@@ -1,5 +1,5 @@
 const T = window.TicTacToe;
-const STORAGE_KEY = "tictactoehelper";
+const STORAGE_KEY = "tictactoe";
 const NAMES = { x: "X", o: "O" };
 const NEXT_CELL = { ".": "x", x: "o", o: "." };
 const COUNT = { 3: "three", 4: "four" };
