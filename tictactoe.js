@@ -91,7 +91,7 @@
 
   /** A saved state from an older or broken copy: keep what makes sense, or start fresh. */
   function normalize(state) {
-    // The first Tic-Tac-Toe Helper saved rows of "e", "x" and "o".
+    // The first version of this page saved rows of "e", "x" and "o".
     if (Array.isArray(state) && state.length === 3 && state.every((row) => Array.isArray(row) && row.length === 3)) {
       const b = state.map((row) => row.map((c) => (c === "x" || c === "o" ? c : ".")).join("")).join("");
       return stateFor(b, 3, false);

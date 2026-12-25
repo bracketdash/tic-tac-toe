@@ -1,4 +1,4 @@
-# Tic-Tac-Toe Helper
+# Tic-Tac-Toe
 
 1. Go here: https://bracketdash.github.io/tic-tac-toe/
 2. Play the game as normal: tap a square to place the next mark. X goes first. The line above the board says whose turn it is, and who won. The last mark made is on a yellow square.
